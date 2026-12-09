@@ -1,153 +1,272 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>강혜란 | 자기소개</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { font-size: 20px; }
-
-    body {
-      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: #87ceeb;
-      color: #1f2937;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 20px;
-    }
-
-    .card {
-      background: #ffffff;
-      max-width: 640px;
-      width: 100%;
-      border-radius: 20px;
-      box-shadow: 0 10px 40px rgba(2, 132, 199, 0.18);
-      overflow: hidden;
-    }
-
-    .header {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #fff;
-      text-align: center;
-      padding: 48px 24px 36px;
-    }
-
-    .avatar {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 16px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-      border: 3px solid rgba(255, 255, 255, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 40px;
-      font-weight: 700;
-    }
-
-    .header h1 { font-size: 2rem; margin-bottom: 6px; }
-    .header .job {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-    }
-
-    .content { padding: 32px 28px 36px; }
-
-    .content h2 {
-      font-size: 1.15rem;
-      color: #0284c7;
-      margin-bottom: 12px;
-    }
-
-    .intro {
-      line-height: 1.7;
-      color: #4b5563;
-      margin-bottom: 28px;
-    }
-
-    .likes {
-      list-style: none;
-      display: grid;
-      gap: 12px;
-    }
-
-    .likes li {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: #f0f9ff;
-      padding: 14px 16px;
-      border-radius: 12px;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .likes li:hover {
-      transform: translateY(-2px);
-      background: #e0f2fe;
-    }
-
-    .likes .icon { font-size: 1.6rem; }
-    .likes strong { display: block; }
-    .likes span.desc { font-size: 0.9rem; color: #6b7280; }
-
-    footer {
-      text-align: center;
-      font-size: 0.8rem;
-      color: #9ca3af;
-      padding-bottom: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12월 여행 조사 보고서 — 구마모토 출발 아소·다카치호 당일 투어</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --card: #ffffff; --text: #1f2328; --muted: #5f6670; --line: #e3e1dc;
+    --accent: #2f5d50; --ok: #2e7d4f; --ok-bg: #e7f4ec; --warn: #9a6200; --warn-bg: #fff4dc;
+    --unk: #8a3b3b; --unk-bg: #fbe9e9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16181b; --card:#1f2226; --text:#e8e6e3; --muted:#a3a8ae; --line:#33373c;
+      --accent:#7fc4ae; --ok:#7fd3a0; --ok-bg:#1d3327; --warn:#f0c36a; --warn-bg:#3a2f17; --unk:#f0a0a0; --unk-bg:#3a2020; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font-family: "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; line-height:1.65; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 40px 20px 80px; }
+  header h1 { font-size: 1.7rem; margin: 0 0 6px; line-height:1.35; }
+  header .meta { color: var(--muted); font-size: .92rem; }
+  header .meta a { color: var(--accent); }
+  h2 { font-size: 1.25rem; margin: 44px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 22px 0 8px; }
+  a { color: var(--accent); word-break: break-all; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin: 14px 0; }
+  .legend { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; font-size:.88rem; }
+  .b { display:inline-block; padding: 1px 8px; border-radius: 999px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+  .ok { background: var(--ok-bg); color: var(--ok); }
+  .warn { background: var(--warn-bg); color: var(--warn); }
+  .unk { background: var(--unk-bg); color: var(--unk); }
+  table { width:100%; border-collapse: collapse; font-size: .93rem; }
+  th, td { text-align:left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  .alerts { display:grid; gap:12px; }
+  .alert { border-left: 4px solid var(--warn); background: var(--card); border-radius: 8px; padding: 14px 16px; border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .alert.info { border-left-color: var(--ok); }
+  .alert strong { display:block; margin-bottom: 3px; }
+  .timeline { list-style:none; padding:0; margin:0; }
+  .timeline li { display:grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .timeline .t { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; }
+  .total { margin-top: 14px; padding: 14px 16px; border-radius: 8px; background: var(--bg); font-size: .95rem; }
+  .place .sub { color: var(--muted); font-size: .9rem; margin: -4px 0 10px; }
+  .src { font-size: .85rem; color: var(--muted); margin: 12px 0 0; padding-left: 18px; }
+  .src li { margin: 2px 0; }
+  ul.notes { padding-left: 20px; margin: 8px 0; }
+  footer { margin-top: 50px; color: var(--muted); font-size: .85rem; }
+  @media (max-width: 640px) { .timeline li { grid-template-columns: 1fr; gap: 2px; } td:first-child { white-space: normal; } }
+  @media print { body { background:#fff; } .card, .alert { break-inside: avoid; } }
+</style>
 </head>
 <body>
-  <main class="card">
-    <section class="header">
-      <div class="avatar">강</div>
-      <h1>강혜란</h1>
-      <p class="job">👩‍💻 개발자</p>
-    </section>
+<div class="wrap">
 
-    <section class="content">
-      <h2>안녕하세요!</h2>
-      <p class="intro">
-        저는 개발자 강혜란입니다. 문제를 코드로 풀어내는 과정을 즐기고,
-        사람들에게 도움이 되는 서비스를 만드는 것을 목표로 하고 있어요.
-      </p>
+<header>
+  <h1>12월 여행 조사 보고서<br>구마모토 출발 아소산·미나미아소 철도·다카치호 협곡 당일 투어</h1>
+  <div class="meta">
+    조사한 날짜: 2026-12-07 · 상품: <a href="https://experiences.myrealtrip.com/products/4835859">마이리얼트립 상품 4835859</a>
+  </div>
+  <div class="legend">
+    <span class="b ok">✅ 확인됨</span> 출처에서 확인
+    <span class="b warn">⚠️ 불확실</span> 출처끼리 다르거나 공식 확인 못 함
+    <span class="b unk">❓ 못 찾음</span> 검색으로 찾지 못함
+  </div>
+</header>
 
-      <h2>내가 좋아하는 것</h2>
-      <ul class="likes">
-        <li>
-          <span class="icon">💻</span>
-          <div>
-            <strong>코딩</strong>
-            <span class="desc">새로운 기술을 배우고 직접 만들어보는 것</span>
-          </div>
-        </li>
-        <li>
-          <span class="icon">☕</span>
-          <div>
-            <strong>커피</strong>
-            <span class="desc">하루를 시작하는 따뜻한 커피 한 잔</span>
-          </div>
-        </li>
-        <li>
-          <span class="icon">✈️</span>
-          <div>
-            <strong>여행</strong>
-            <span class="desc">낯선 곳에서 새로운 경험을 쌓는 것</span>
-          </div>
-        </li>
-      </ul>
-    </section>
+<h2>12월에 꼭 알아둘 점</h2>
+<div class="alerts">
+  <div class="alert"><strong>아소산 나카다케 화구는 볼 수 없을 가능성이 큽니다 <span class="b warn">⚠️</span></strong>
+    상품 페이지에 "현재 화구 출입 통제 중"이라고 적혀 있습니다. 2026년 10월 초 기준으로 화구 1km 안은 출입금지였고, 12월 현재 상황은 찾지 못했습니다. 출발 전 <a href="https://www.aso-volcano.jp/">아소 화구 규제 정보</a>에서 확인하세요.</div>
+  <div class="alert info"><strong>관광열차(토롯코)는 12월에 운행하지 않습니다 <span class="b ok">✅</span></strong>
+    상품 페이지(12/1~3월 중순 운휴)와 Ekitan(3/14~11/30 운행) 내용이 일치합니다. 일반 열차만 탑니다.</div>
+  <div class="alert"><strong>쿠사센리 승마는 12~2월에 쉰다는 출처가 있습니다 <span class="b warn">⚠️</span></strong>
+    취재 시점 정보라 오래됐을 수 있지만, 12월에는 탈 수 없을 가능성이 큽니다.</div>
+  <div class="alert"><strong>다카치호 신사 일정은 바뀔 수 있습니다</strong>
+    상품 페이지에 따르면 당일 상황에 따라 다테노댐 전망대로 대체될 수 있습니다.</div>
+</div>
 
-    <footer>© 2026 강혜란</footer>
-  </main>
+<h2>상품 기본 정보</h2>
+<div class="card">
+<table>
+  <tr><th>항목</th><th>내용</th></tr>
+  <tr><td>가격</td><td>"쿠폰할인가 57,463원~", "10% 51,717원~" 두 가지가 표시됨. 각각 어떤 조건인지 페이지에서 명확하지 않음 <span class="b warn">⚠️</span></td></tr>
+  <tr><td>소요 시간</td><td>약 10시간 (08:00 출발 → 17:45 도착 예정)</td></tr>
+  <tr><td>최소 인원</td><td>4명 (미달 시 취소될 수 있음)</td></tr>
+  <tr><td>안내 언어</td><td>중국어·일본어로 표기됨. 한국어 가이드는 확인되지 않음 <span class="b warn">⚠️</span></td></tr>
+  <tr><td>포함</td><td>가이드 비용, 1일 버스, 유류비·통행료, 수하물 1개</td></tr>
+  <tr><td>불포함</td><td>점심, 미나미아소 철도 요금, 박물관 입장료, 승마, 보트(옵션), 기타 입장료</td></tr>
+  <tr><td>취소 규정</td><td>3일 전까지 전액 환불 / 2일 전 50% 공제 / 당일 환불 불가</td></tr>
+</table>
+</div>
+
+<h2>일정</h2>
+<div class="card">
+<ul class="timeline">
+  <li><span class="t">07:50 집합 · 08:00 출발</span><span>구마모토역 서쪽 출구(신칸센 출구)</span></li>
+  <li><span class="t">09:20 · 약 80~90분</span><span>아소산 쿠사센리 (+아소 화산 박물관), 점심 포함</span></li>
+  <li><span class="t">11:30 · 40분</span><span>미나미아소 철도 (다테노역 → 미나미아소 시라카와스이겐역)</span></li>
+  <li><span class="t">13:10 · 2시간</span><span>다카치호 협곡 (보트 선택)</span></li>
+  <li><span class="t">15:15 · 30분</span><span>다카치호 신사 <em>또는</em> 다테노댐 전망대</span></li>
+  <li><span class="t">17:45 (예정)</span><span>구마모토역 서쪽 출구 도착</span></li>
+</ul>
+<p class="sub" style="color:var(--muted);font-size:.88rem;margin:10px 0 0">상품 페이지 표기 기준이며, 현장 상황에 따라 순서가 바뀔 수 있습니다.</p>
+</div>
+
+<h2>1인당 예상 추가 비용 (투어 요금 외, 현장 결제)</h2>
+<div class="card">
+<table>
+  <tr><th>항목</th><th>예상 비용</th><th>확실성</th></tr>
+  <tr><td>미나미아소 철도 (일반 열차)</td><td>490엔 또는 550엔</td><td><span class="b warn">⚠️</span> 상품 페이지 안에서도 두 금액이 섞여 있음. 2026년 운임 인상 보도가 있음</td></tr>
+  <tr><td>아소 화산 박물관 (선택)</td><td>1,100엔 (중학생 이상)</td><td><span class="b warn">⚠️</span> 여러 출처가 1,100엔이지만 공식 사이트에서 직접 확인 못 함</td></tr>
+  <tr><td>쿠사센리 승마 (선택)</td><td>1,500 / 4,000 / 5,000엔 (상품 페이지)</td><td><span class="b warn">⚠️</span> 12~2월 휴업이라는 출처 있음</td></tr>
+  <tr><td>다카치호 협곡 보트 (선택)</td><td>1척 4,100~5,100엔 (최대 3명)</td><td><span class="b warn">⚠️</span> 날짜별 요금. 투어의 "보트 포함" 옵션 가격은 확인 못 함</td></tr>
+  <tr><td>다카치호 신사</td><td>—</td><td><span class="b unk">❓</span> 입장료 정보 못 찾음</td></tr>
+  <tr><td>점심</td><td>—</td><td><span class="b unk">❓</span> 개인 선택</td></tr>
+</table>
+<div class="total">
+  <strong>기본 (열차만):</strong> 약 490~550엔 + 점심값<br>
+  <strong>박물관 + 보트(3명이 한 척) 포함:</strong> 약 2,960~3,350엔 + 점심값
+  <span class="b warn">⚠️ 불확실한 항목을 단순 합산한 값</span>
+</div>
+</div>
+
+<h2>장소별 상세</h2>
+
+<div class="card place">
+  <h3>01. 구마모토역 서쪽 출구 — 집합·해산 장소</h3>
+  <table>
+    <tr><td>주소 (역)</td><td>熊本県熊本市西区春日3-15-1 <span class="b ok">✅</span></td></tr>
+    <tr><td>주소 (상품 페이지)</td><td>〒860-0047 Kumamoto, Nishi Ward, Kasuga, 3 Chome−15 熊本駅西口 <span class="b ok">✅</span></td></tr>
+    <tr><td>집합</td><td>07:50, 신칸센 구치(서쪽 출구) 역전광장. "GOGODAY" 깃발을 든 안내원이 기다림 <span class="b ok">✅</span></td></tr>
+    <tr><td>예상 비용</td><td>없음</td></tr>
+    <tr><td>해산</td><td>17:45 예정. 늦어질 수 있음 (상품 페이지가 당일 다른 일정은 잡지 말라고 권고) <span class="b warn">⚠️</span></td></tr>
+  </table>
+  <ul class="notes">
+    <li>별도 바우처는 없습니다. 출발 전날 19:00~21:00에 일정 확인서가 오고, 예약 대표자 이름으로 탑승합니다.</li>
+    <li>수하물은 1인 1개까지 무료이며, 가져가려면 예약할 때 요청사항에 적어야 합니다.</li>
+  </ul>
+  <ul class="src">
+    <li><a href="https://experiences.myrealtrip.com/products/4835859">마이리얼트립 상품 페이지</a></li>
+    <li><a href="https://www.ana.co.jp/ja/au/japan-travel-planner/jr-kyushu-ana/0000003.html">ANA 여행 안내 (熊本駅)</a></li>
+  </ul>
+</div>
+
+<div class="card place">
+  <h3>02. 아소산 쿠사센리 (草千里ヶ浜) &amp; 아소 화산 박물관</h3>
+  <p class="sub">09:20 도착, 약 80~90분 자유시간 (점심 포함)</p>
+  <table>
+    <tr><td>쿠사센리 주소</td><td>熊本県阿蘇市草千里ヶ浜 <span class="b ok">✅</span> · 문의: 아소 인포메이션 센터 0967-34-1600</td></tr>
+    <tr><td>쿠사센리 입장료</td><td>정보 못 찾음 <span class="b unk">❓</span></td></tr>
+    <tr><td>승마</td><td>아소 쿠사센리 승마클럽 (阿蘇市赤水1929, 0967-34-1765). 요금은 상품 페이지 기준 1,500 / 4,000 / 5,000엔이며 공식 요금은 못 찾음. <strong>12~2월 휴업</strong>이라는 출처 있음 <span class="b warn">⚠️</span></td></tr>
+    <tr><td>박물관 주소</td><td>熊本県阿蘇市赤水1930-1 (〒869-2232) · 0967-34-2111 <span class="b ok">✅</span></td></tr>
+    <tr><td>박물관 운영</td><td>09:00~17:00 (입장 마감 16:30), 연중무휴. 상품 페이지에는 09:00~16:00으로 다르게 적힘 <span class="b warn">⚠️</span></td></tr>
+    <tr><td>박물관 입장료</td><td>중학생 이상 1,100엔, 초등학생 550엔 <span class="b warn">⚠️</span> 공식 사이트 미확인. 840엔대로 적은 블로그도 있음</td></tr>
+  </table>
+  <h3 style="font-size:.98rem">나카다케 화구 출입 통제 현황</h3>
+  <ul class="notes">
+    <li>상품 페이지: 화구 출입은 통제 중이며, 대신 쿠사센리 관광 시간을 늘려 운영한다고 적혀 있습니다.</li>
+    <li>환경성 (2026년 9월): 분화 경계 레벨이 3에서 2로 내려갔지만, 화구 약 1km 안은 계속 출입금지입니다.</li>
+    <li>2026년 10월 초 기준: 레벨 2가 이어지고 있고, 화구 견학은 재개되지 않았으며 재개 시점도 정해지지 않았습니다.</li>
+    <li><span class="b unk">❓</span> 12월 현재 상황은 찾지 못했습니다.</li>
+  </ul>
+  <ul class="src">
+    <li><a href="https://rurubu.jp/andmore/spot/80040112">루루부 — 쿠사센리</a></li>
+    <li><a href="https://tabi-mag.jp/ku0046/">tabi-mag — 승마클럽</a></li>
+    <li><a href="https://www.japan.travel/national-parks/parks/aso-kuju/see-and-do/mount-aso-visitor-center/">JNTO — 박물관 주소·전화</a></li>
+    <li><a href="https://kumanichi.com/articles/743640">구마니치 — 박물관 입장료 인상</a></li>
+    <li><a href="https://www.env.go.jp/park/page_00752.html">환경성 — 분화 경계 레벨 하향</a></li>
+    <li><a href="https://www.aso-volcano.jp/">아소 화구 규제 정보</a></li>
+    <li><a href="https://tozangoods.com/3286/">2026년 화구 규제 정리</a></li>
+  </ul>
+</div>
+
+<div class="card place">
+  <h3>03. 미나미아소 철도 (南阿蘇鉄道)</h3>
+  <p class="sub">11:30, 약 40분 · 다테노역 → 미나미아소 시라카와스이겐역 · 가이드가 요금을 모아 한꺼번에 구매</p>
+  <table>
+    <tr><td>역 주소</td><td>두 역의 번지 주소는 찾지 못함 <span class="b unk">❓</span></td></tr>
+    <tr><td>승차 방식</td><td>시라카와스이겐역은 무인역이고 차내에서 정산하는 원맨 방식 <span class="b ok">✅</span></td></tr>
+    <tr><td>일반 열차 요금</td><td>490엔 또는 550엔 <span class="b warn">⚠️</span> 상품 페이지 안에서 두 금액이 섞여 있음</td></tr>
+    <tr><td>관광열차 요금</td><td>2,000엔(상품 페이지) / 전 구간 1,500엔(Ekitan). <strong>12월에는 운행하지 않아 해당 없음</strong></td></tr>
+  </table>
+  <ul class="notes">
+    <li>구마니치 신문: 10월 1일부터 운임을 평균 10.7% 올려, 다테노~다카모리 <strong>전 구간</strong>이 550엔이 됩니다.</li>
+    <li><span class="b warn">⚠️</span> 다테노~시라카와스이겐은 전 구간보다 짧아서 더 쌀 수 있지만, 정확한 구간 요금은 찾지 못했습니다. 규슈운수국 자료와 기사에 나온 적용 시기도 서로 달라 보입니다.</li>
+  </ul>
+  <ul class="src">
+    <li><a href="https://ekitan.com/ko/article/torokko-yusuge">Ekitan — 토롯코 유스게 운행·요금</a></li>
+    <li><a href="https://kumanichi.com/articles/2034631">구마니치 — 운임 인상</a></li>
+    <li><a href="https://wwwtb.mlit.go.jp/kyushu/press/00001_01250.html">규슈운수국 — 운임 인가</a></li>
+    <li><a href="https://www.ecomo-rakuraku.jp/ja/station/Minami-Asoshirakawasuigen/">시라카와스이겐역 정보</a></li>
+  </ul>
+</div>
+
+<div class="card place">
+  <h3>04. 다카치호 협곡 (高千穂峡)</h3>
+  <p class="sub">13:10, 약 2시간 · 높이 17m 마나이 폭포, 주상절리 절벽</p>
+  <table>
+    <tr><td>주소</td><td>宮崎県西臼杵郡高千穂町大字向山60-1 <span class="b warn">⚠️</span> "三田井御塩井"로 적은 출처도 있음 (우편번호 882-1103은 같음)</td></tr>
+    <tr><td>입장료</td><td>협곡 자체 입장료 정보는 못 찾음 <span class="b unk">❓</span></td></tr>
+    <tr><td>보트 요금</td><td>1척 4,100~5,100엔, 날짜별 요금 <span class="b warn">⚠️</span> 12월 특정 날짜 요금은 확인 못 함</td></tr>
+    <tr><td>보트 인원·시간</td><td>1척 최대 3명, 30분 <span class="b ok">✅</span></td></tr>
+    <tr><td>보트 운영</td><td>08:30~17:00 (접수 16:30까지), 접수처는 제1 오시오이(御塩井) 주차장 안 <span class="b warn">⚠️</span> 겨울철 운영 시간은 확인 못 함</td></tr>
+    <tr><td>투어 예약 조건</td><td>예약할 때 「보트 포함」 패키지를 골라야 확보할 수 있고, 현장 구매는 어려울 수 있음. 다른 손님과 합승할 수 있음 <span class="b ok">✅</span></td></tr>
+    <tr><td>보트 포함 가격</td><td>상품 페이지에서 못 찾음 <span class="b unk">❓</span></td></tr>
+  </table>
+  <ul class="notes">
+    <li><span class="b warn">⚠️</span> 수위가 오르거나 안전 점검이 있으면 운휴하는 일이 잦다고 하니, 당일 운영 여부를 확인하세요.</li>
+    <li>3명이 한 척을 타면 1인당 약 1,370~1,700엔입니다 (단순 계산).</li>
+  </ul>
+  <ul class="src">
+    <li><a href="https://takachiho-kanko.info/en/boat_kagura">다카치호 관광협회 — 보트 (공식)</a></li>
+    <li><a href="https://rurubu.jp/andmore/spot/80041576">루루부 — 다카치호 협곡</a></li>
+    <li><a href="https://ontrip.jal.co.jp/kyushu/17869301">JAL 여행 — 주소·주차장</a></li>
+    <li><a href="https://japancheapo.com/travel/takachiho-gorge/">Japan Cheapo — 보트 요금 참고</a></li>
+  </ul>
+</div>
+
+<div class="card place">
+  <h3>05. 다카치호 신사 (高千穂神社)</h3>
+  <p class="sub">15:15, 약 30분 · 당일 상황에 따라 다테노댐 전망대로 바뀔 수 있음</p>
+  <table>
+    <tr><td>주소</td><td>宮崎県西臼杵郡高千穂町三田井1037 (〒882-1101) <span class="b ok">✅</span></td></tr>
+    <tr><td>입장료·참배료</td><td>못 찾음 <span class="b unk">❓</span></td></tr>
+  </table>
+  <ul class="notes">
+    <li>매일 밤 20:00에 열리는 「다카치호 가구라」 공연은 투어가 15:45에 끝나기 때문에 이 투어로는 볼 수 없습니다. 공연 요금도 확인하지 못했습니다.</li>
+  </ul>
+  <ul class="src">
+    <li><a href="https://rurubu.jp/andmore/spot/80041574">루루부 — 다카치호 신사</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Takachiho_Shrine">Wikipedia — Takachiho Shrine</a></li>
+    <li><a href="https://www.gltjp.com/ja/directory/item/14676/">GLTJP — 다카치호 가구라</a></li>
+  </ul>
+</div>
+
+<div class="card place">
+  <h3>06. 아소 다테노댐 전망대 (立野ダム展望所) — 대체 일정</h3>
+  <table>
+    <tr><td>위치</td><td>구마모토현 미나미아소무라 일대 <span class="b warn">⚠️</span></td></tr>
+    <tr><td>주소</td><td>공식 자료에 지도로만 나오고 글로 된 주소가 없음 <span class="b unk">❓</span></td></tr>
+    <tr><td>예상 비용</td><td>입장료 정보 못 찾음 <span class="b unk">❓</span></td></tr>
+  </table>
+  <ul class="notes">
+    <li>국토교통성 다테노댐 공사사무소의 2024년 3월 안내에 따르면, 전망대 땅은 땅 주인에게 돌려줬습니다. 땅 주인의 호의로 계속 이용할 수 있지만 사유지이니 매너를 지켜 달라고 합니다.</li>
+    <li><span class="b warn">⚠️</span> 2024년 안내라서 지금도 같은지는 확인하지 못했습니다.</li>
+  </ul>
+  <ul class="src">
+    <li><a href="https://www.qsr.mlit.go.jp/tateno/newstopics_files/20240327/kouhousitsu%20henkan.pdf">다테노댐 공사사무소 안내 (PDF)</a></li>
+  </ul>
+</div>
+
+<h2>확인하지 못한 것</h2>
+<div class="card">
+<ul class="notes">
+  <li>투어 가격 두 가지(57,463원 / 51,717원)가 각각 어떤 조건인지</li>
+  <li>미나미아소 철도 일반 열차의 정확한 구간 요금 (490엔 / 550엔)</li>
+  <li>한국어 가이드가 있는지</li>
+  <li>2026년 12월 현재 아소산 화구 규제 상황</li>
+  <li>다카치호 신사와 다테노댐 전망대의 입장료, 다테노댐 전망대와 열차 두 역의 번지 주소</li>
+  <li>투어 "보트 포함" 옵션의 가격</li>
+</ul>
+</div>
+
+<footer>
+  모든 정보는 2026-12-07에 웹에서 검색해 조사했습니다. 상품 정보 출처: <a href="https://experiences.myrealtrip.com/products/4835859">마이리얼트립 상품 페이지</a>. 요금과 운영 상황은 바뀔 수 있으니 출발 전에 다시 확인하세요.
+</footer>
+
+</div>
 </body>
 </html>
